@@ -218,8 +218,9 @@ export const InboxPage: React.FC = () => {
   };
   
   const handleEmailClick = (emailId: string) => {
-  navigate(`/inbox/${emailId}`);
-};
+    markAsRead(emailId);
+    navigate(`/inbox/${emailId}`);
+  };
   const updateStatus = (emailId: string, status: Email['status']) => {
     setEmails(prev => prev.map(email => 
       email.id === emailId ? { ...email, status } : email
@@ -422,7 +423,6 @@ export const InboxPage: React.FC = () => {
                 className={`p-4 hover:bg-gray-50 cursor-pointer transition-colors ${
                   !email.isRead ? 'bg-blue-50' : ''
                 }`}
-                onClick={() => markAsRead(email.id)}
               >
                 <div className="flex items-start">
                   {/* Checkbox */}

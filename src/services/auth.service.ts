@@ -88,22 +88,16 @@ class AuthService {
     return accessToken;
   }
 
-// In src/services/auth.service.ts
+  async getCurrentUser(): Promise<User | null> {
+    const stored = localStorage.getItem('user');
+    if (!stored) return null;
 
-async getCurrentUser(): Promise<User | AppOwner | null> {
-  try {
-    const response = await api.get<ApiResponse<User | AppOwner>>('/auth/me');
-    
-    if (response.data.success) {
-      return response.data.data; // Direct user/appOwner object
+    if (tokenService.isTokenExpired()) {
+      await this.refreshToken();
     }
-    
-    return null;
-  } catch (error) {
-    console.error('Failed to get current user:', error);
-    return null;
+
+    return JSON.parse(stored) as User;
   }
-}
 
   async switchContext(accountId: string, workspaceId?: string): Promise<User> {
     // Note: This endpoint may not exist in the backend yet
@@ -161,73 +155,31 @@ async getCurrentUser(): Promise<User | AppOwner | null> {
     }
   }
 
-  async registerAppOwner(
-    email: string, 
-    password: string, 
-    name: string
-  ): Promise<ApiResponse<{
-    appOwner: any;
-    tokens: TokenResponse;
-  }>> {
-    const response = await api.post<ApiResponse<{
-      appOwner: any;
-      tokens: TokenResponse;
-    }>>('/auth/register/app-owner', {
-      email,
-      password,
-      name
-    });
-    
-    const { data } = response.data;
-    
-    // Store tokens
-    tokenService.setToken(data.tokens.accessToken);
-    tokenService.setRefreshToken(data.tokens.refreshToken);
-    
-    // Store app owner data
-    localStorage.setItem('appOwner', JSON.stringify(data.appOwner));
-    localStorage.removeItem('user'); // Clean up
-    
+  async registerAppOwner(payload: {
+    email: string;
+    password: string;
+    name: string;
+  }): Promise<ApiResponse<unknown>> {
+    const response = await api.post<ApiResponse<unknown>>(
+      '/auth/register/app-owner',
+      payload
+    );
     return response.data;
   }
-  
-  async registerUser(
-    email: string, 
-    password: string, 
-    firstName: string, 
-    lastName: string, 
-    phone?: string
-  ): Promise<ApiResponse<{
-    user: any;
-    tokens: TokenResponse;
-  }>> {
-    const response = await api.post<ApiResponse<{
-      user: any;
-      tokens: TokenResponse;
-    }>>('/auth/register/user', {
-      email,
-      password,
-      firstName,
-      lastName,
-      phone
-    });
-    
-    const { data } = response.data;
-    
-    // Store tokens
-    tokenService.setToken(data.tokens.accessToken);
-    tokenService.setRefreshToken(data.tokens.refreshToken);
-    
-    // Store user data
-    localStorage.setItem('user', JSON.stringify(data.user));
-    localStorage.removeItem('appOwner'); // Clean up
-    
-    return response.data;
-  }
-  
 
+  async registerUser(payload: {
+    email: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+    phone?: string;
+  }): Promise<ApiResponse<unknown>> {
+    const response = await api.post<ApiResponse<unknown>>(
+      '/auth/register/user',
+      payload
+    );
+    return response.data;
+  }
 }
-
-
 
 export const authService = new AuthService();

@@ -2,7 +2,7 @@
 import type { User } from '../types/auth.types';
 import type { ApiResponse } from './accounts.service';
 import api from './api';
-// import { ApiResponse, PaginatedResponse, User } from './types/api.types';
+import type { PaginatedResponse } from '../types/pagination.types';
 
 class UsersService {
   async getAllUsers(

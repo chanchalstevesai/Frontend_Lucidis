@@ -2,7 +2,7 @@
 import type { Workspace } from '../types/user.types';
 import type { ApiResponse } from './accounts.service';
 import api from './api';
-// import { ApiResponse, PaginatedResponse, Workspace } from './types/api.types';
+import type { PaginatedResponse } from '../types/pagination.types';
 
 class WorkspaceService {
   async createWorkspace(

@@ -60,15 +60,15 @@ const RegisterAppOwner: React.FC = () => {
     setIsLoading(true);
 
     try {
-      const response = await authService.registerAppOwner(
-        formData.email,
-        formData.password,
-        formData.name
-      );
+      const response = await authService.registerAppOwner({
+        email: formData.email,
+        password: formData.password,
+        name: formData.name,
+      });
 
       if (response.success) {
-        // Auto-login successful, redirect to App Owner dashboard
-        navigate('/dashboard/app-owner');
+        // Registration successful, redirect to login
+        navigate('/login');
       } else {
         setError(response.message || 'Registration failed');
       }

@@ -1,7 +1,8 @@
 // src/services/inbox.service.ts
 import type { ApiResponse } from './accounts.service';
 import api from './api';
-// import { ApiResponse, PaginatedResponse, Conversation, Message } from './types/api.types';
+import type { PaginatedResponse } from '../types/pagination.types';
+import type { Conversation, Message } from '../types/inbox.types';
 
 class InboxService {
   async getConversations(

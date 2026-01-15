@@ -78,17 +78,17 @@ const RegisterUser: React.FC = () => {
     setIsLoading(true);
 
     try {
-      const response = await authService.registerUser(
-        formData.email,
-        formData.password,
-        formData.firstName,
-        formData.lastName,
-        formData.phone || undefined
-      );
+      const response = await authService.registerUser({
+        email: formData.email,
+        password: formData.password,
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        phone: formData.phone || undefined,
+      });
 
       if (response.success) {
-        // Auto-login successful, redirect to dashboard
-        navigate('/dashboard', { replace: true });
+        // Registration successful, redirect to login
+        navigate('/login', { replace: true });
       } else {
         setError(response.message || 'Registration failed');
       }
